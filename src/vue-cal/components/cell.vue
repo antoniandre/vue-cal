@@ -227,8 +227,8 @@ const eventPlaceholder = computed(() => {
     },
     startMinutes,
     endMinutes,
-    start: dateUtils.formatMinutes(startMinutes),
-    end: dateUtils.formatMinutes(endMinutes),
+    start: dateUtils.formatTime(startMinutes, config.twelveHour ? 'h:mm{am}' : 'HH:mm'),
+    end: dateUtils.formatTime(endMinutes, config.twelveHour ? 'h:mm{am}' : 'HH:mm'),
     ...(touch.schedule != null ? { schedule: touch.schedule } : {})
   }
 })

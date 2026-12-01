@@ -39,8 +39,7 @@ export const {
   formatDate,
   formatDateLite,
   formatTime,
-  formatTimeLite,
-  formatMinutes
+  formatTimeLite
 } = globalState.dateUtils
 
 export { VueCal, useLocale }
