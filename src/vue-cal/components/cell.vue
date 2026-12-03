@@ -922,6 +922,7 @@ onBeforeUnmount(async () => {
   border-radius: 4px;
   font-size: 11px;
   line-height: 1;
+  z-index: 100;
 
   .vuecal--horizontal & {
     left: auto;
