@@ -1289,33 +1289,34 @@ p.
   exposes #[code updateEvent()], so you can update a single event in place after an API call.
 
 h5.mt4 Ways to keep the calendar in sync
-table.w-table.mb4
-  thead
-    tr
-      th Approach
-      th What you pass
-      th Best for
-  tbody
-    tr
-      td #[code :events] / #[code v-model:events] (default merge)
-      td Full list on the calendar (stable #[code id] per row)
-      td Initial load, refetching a range, replacing the whole set
-    tr
-      td #[code event.patch(partial)] (new)
-      td Fields to change on this event
-      td Slot handlers, #[code @event-click], one row after save
-    tr
-      td #[code view.updateEvent(criteria, partial)] (new)
-      td Lookup (e.g. #[code { id }]) + partial fields
-      td Dialogs / stores when you have an id but not the instance
-    tr
-      td #[code view.deleteEvent()]
-      td Existing API
-      td Removing one event
-    tr
-      td One-item array to #[code :events]
-      td Easy to mistake for a patch
-      td Avoid — merge treats the prop as the full list. Use #[code event.patch] or pass the full list.
+.w-table
+  table.w-table_table.mb4
+    thead
+      tr
+        th.text-left.pl1 Approach
+        th.text-left.pl1 What you pass
+        th.text-left.pl1 Best for
+    tbody
+      tr
+        td.px1 #[code :events] / #[code v-model:events] (default merge)
+        td.px1 Full list on the calendar (stable #[code id] per row)
+        td.px1 Initial load, refetching a range, replacing the whole set
+      tr
+        td.px1 #[code event.patch(partial)] (new)
+        td.px1 Fields to change on this event
+        td.px1 Slot handlers, #[code @event-click], one row after save
+      tr
+        td.px1 #[code view.updateEvent(criteria, partial)] (new)
+        td.px1 Lookup (e.g. #[code { id }]) + partial fields
+        td.px1 Dialogs / stores when you have an id but not the instance
+      tr
+        td.px1 #[code view.deleteEvent()]
+        td.px1 Existing API
+        td.px1 Removing one event
+      tr
+        td.px1 One-item array to #[code :events]
+        td.px1 Easy to mistake for a patch
+        td.px1 Avoid — merge treats the prop as the full list. Use #[code event.patch] or pass the full list.
 
 w-alert.mb4(info)
   | When you update the #[code events] prop, pass the #[strong complete] list you want on the calendar
@@ -1329,7 +1330,7 @@ p.
 
 ssh-pre(language="html-vue" :dark="store.darkMode").
   &lt;template #event="{ event }"&gt;
-    &lt;span&gt;{{ event.title }}&lt;/span&gt;
+    &lt;span&gt;{{ '\{\{ event.title \}\}' }}&lt;/span&gt;
     &lt;button @click.stop="event.patch({ title: 'Saved ✓' })"&gt;Rename&lt;/button&gt;
   &lt;/template&gt;
 
