@@ -486,7 +486,7 @@ const allowEventsDemoEvents = [
 .main--examples-schedules {
   .example--special-hours {
     .business-hours {background-color: #00daff21;}
-    .closed-hours {background: repeating-linear-gradient(-45deg, transparent 0 4px, rgba(0, 0, 0, .05) 4px 8px);}
+    .closed-hours {background: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--w-contrast-bg-color) 6%, transparent) 4px 8px);}
 
     .vuecal__special-hours {
       text-align: center;
