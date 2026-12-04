@@ -389,13 +389,16 @@ const getPositionedSpecialHours = ranges => {
     const range = list[i]
     let { from, to, class: classes, label, outer } = range
 
-    // Skip incorrect special hours or ranges completely outside the visible timeline.
-    if (isNaN(from) || isNaN(to) || timeFrom >= to || timeTo <= from) continue
+    // Invalid ranges are dropped. Outer ranges that sit fully outside the visible
+    // window must still be kept: their complement is the whole visible timeline.
+    if (isNaN(from) || isNaN(to)) continue
 
     if (outer) {
       outerRanges.push(range) // pass original — computeOuterSegments only reads from/to
       continue
     }
+
+    if (timeFrom >= to || timeTo <= from) continue
 
     from = Math.max(timeFrom, from)
     to = Math.min(timeTo, to)
