@@ -136,7 +136,7 @@ example(title="Special Hours (or Business Hours)" anchor="special-hours")
     style="height: 550px")
 
 //- Example.
-example(title="Schedules & Schedule Events" anchor="schedules")
+example(ref="exSchedulesExampleEl" title="Schedules & Schedule Events" anchor="schedules")
   template(#desc)
     .w-flex.wrap.gap4.align-start
       .grow.xs7
@@ -168,47 +168,89 @@ example(title="Schedules & Schedule Events" anchor="schedules")
       :time-from="7 * 60"
       :time-to="21 * 60"
       :events="events"
-      :schedules="schedules"
-      :special-hours="specialHours"
-      :style="{
-        '--vuecal-min-cell-size': '24rem',
-        '--vuecal-min-schedule-size': '13rem'
-      }"
+      :schedules="schedules"{{ exSchedules.hoursMode === 'none' ? '' : '\n  :special-hours="specialHours"' }}{{ exSchedules.widthMode === 'wideCells' ? '\n  :style="{ \'--vuecal-min-cell-size\': \'24rem\' }"' : exSchedules.widthMode === 'wideSchedules' ? '\n  :style="{ \'--vuecal-min-schedule-size\': \'13rem\' }"' : '' }}
     /&gt;
-  template(#code-js).
-    const schedules = [
-      { id: 'dr-lee', label: 'Dr Lee', class: 'doctor doctor--lee' },
-      { id: 'dr-kim', label: 'Dr Kim', class: 'doctor doctor--kim' },
-      { id: 'lab', label: 'Lab', class: 'doctor doctor--lab' }
-    ]
-    const events = [
-      { start: '2026-05-19 08:30', end: '2026-05-19 10:00', title: 'Rounds', class: 'health', schedule: 'dr-lee' },
-      { start: '2026-05-19 11:00', end: '2026-05-19 12:00', title: 'Consultation', class: 'health', schedule: 'dr-kim' },
-      { start: '2026-05-19 14:00', end: '2026-05-19 17:00', title: 'Tests', class: 'leisure', schedule: 'lab' }
-    ]
-    const specialHours = {
-      mon: {
-        default: { from: 8 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' },
-        schedules: {
-          'dr-lee': [
-            { from: 8 * 60, to: 12 * 60, class: 'doctor-1', label: 'Dr Lee AM' },
-            { from: 13 * 60, to: 17 * 60, class: 'doctor-1', label: 'Dr Lee PM' }
-          ],
-          'dr-kim': { from: 10 * 60, to: 19 * 60, class: 'doctor-2', label: 'Late shift' }
-        }
-      }
-    }
-  template(#code-css).
-    .vuecal__schedule.doctor--lee {background-color: rgba(192, 235, 255, 0.32);}
-    .vuecal__schedule.doctor--kim {background-color: rgba(255, 221, 235, 0.28);}
-    .vuecal__schedule.doctor--lab {background-color: rgba(222, 255, 229, 0.28);}
-    .vuecal__schedule--heading {font-size: 14px;font-weight: 600;}
-    .vuecal__special-hours.clinic-hours {background-color: rgba(255, 235, 59, 0.18);}
-    .vuecal__special-hours.doctor-1 {background-color: rgba(76, 175, 80, 0.18);}
-    .vuecal__special-hours.doctor-2 {background-color: rgba(63, 81, 181, 0.18);}
-    .vuecal__special-hours.doctor-3 {background-color: rgba(156, 39, 176, 0.18);}
-    .vuecal__event.health {background-color: rgba(87, 206, 169, 0.82);border-color: rgba(76, 175, 80, 0.45);}
-    .vuecal__event.leisure {background-color: rgba(253, 156, 66, 0.85);border-color: rgba(233, 136, 46, 0.55);}
+  template(#code-js)
+    | const schedules = [
+    |   { id: 'dr-lee', label: 'Dr Lee', class: 'doctor doctor--lee' },
+    |   { id: 'dr-kim', label: 'Dr Kim', class: 'doctor doctor--kim'{{ exSchedules.schedules[1].hide ? ', hide: true' : '' }} },
+    |   { id: 'lab', label: 'Lab', class: 'doctor doctor--lab' }
+    | ]
+    | const events = [
+    |   { start: '2026-05-19 08:30', end: '2026-05-19 10:00', title: 'Rounds', class: 'health', schedule: 'dr-lee' },
+    |   { start: '2026-05-19 11:00', end: '2026-05-19 12:00', title: 'Consultation', class: 'health', schedule: 'dr-kim' },
+    |   { start: '2026-05-19 14:00', end: '2026-05-19 17:00', title: 'Tests', class: 'leisure', schedule: 'lab' }
+    | ]
+    template(v-if="exSchedules.hoursMode === 'shared'")
+      |
+      | const specialHours = {
+      |   mon: { from: 8 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' },
+      |   tue: { from: 8 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' },
+      |   wed: [
+      |     { from: 8 * 60, to: 12 * 60, class: 'clinic-hours', label: 'Clinic open' },
+      |     { from: 13 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' }
+      |   ],
+      |   thu: { from: 8 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' },
+      |   fri: { from: 8 * 60, to: 16 * 60, class: 'clinic-hours', label: 'Clinic closes early' }
+      | }
+    template(v-else-if="exSchedules.hoursMode === 'perSchedule'")
+      |
+      | const specialHours = {
+      |   mon: {
+      |     default: { from: 8 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' },
+      |     schedules: {
+      |       'dr-lee': [
+      |         { from: 8 * 60, to: 12 * 60, class: 'doctor-1', label: '&lt;strong&gt;Dr Lee&lt;/strong&gt;&lt;br&gt;&lt;em&gt;Morning clinic&lt;/em&gt;' },
+      |         { from: 13 * 60, to: 17 * 60, class: 'doctor-1', label: '&lt;strong&gt;Dr Lee&lt;/strong&gt;&lt;br&gt;&lt;em&gt;Afternoon clinic&lt;/em&gt;' }
+      |       ],
+      |       'dr-kim': { from: 10 * 60, to: 19 * 60, class: 'doctor-2', label: '&lt;strong&gt;Dr Kim&lt;/strong&gt;&lt;br&gt;&lt;em&gt;Late shift&lt;/em&gt;' }
+      |     }
+      |   },
+      |   tue: {
+      |     default: { from: 8 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' },
+      |     schedules: {
+      |       'dr-lee': { from: 8 * 60, to: 14 * 60, class: 'doctor-1', label: '&lt;strong&gt;Dr Lee&lt;/strong&gt;&lt;br&gt;&lt;em&gt;Half day&lt;/em&gt;' }
+      |     }
+      |   },
+      |   wed: {
+      |     default: [
+      |       { from: 8 * 60, to: 12 * 60, class: 'clinic-hours', label: 'Clinic open' },
+      |       { from: 13 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' }
+      |     ],
+      |     schedules: {
+      |       lab: [
+      |         { from: 7 * 60, to: 11 * 60, class: 'doctor-3', label: '&lt;strong&gt;Lab&lt;/strong&gt;&lt;br&gt;&lt;em&gt;Prep&lt;/em&gt;' },
+      |         { from: 12 * 60, to: 17 * 60, class: 'doctor-3', label: '&lt;strong&gt;Lab&lt;/strong&gt;&lt;br&gt;&lt;em&gt;Testing&lt;/em&gt;' }
+      |       ]
+      |     }
+      |   },
+      |   thu: { default: { from: 8 * 60, to: 18 * 60, class: 'clinic-hours', label: 'Clinic open' } },
+      |   fri: {
+      |     default: { from: 8 * 60, to: 16 * 60, class: 'clinic-hours', label: 'Clinic closes early' },
+      |     schedules: {
+      |       'dr-kim': { from: 12 * 60, to: 20 * 60, class: 'doctor-2', label: '&lt;strong&gt;Dr Kim&lt;/strong&gt;&lt;br&gt;&lt;em&gt;Extended shift&lt;/em&gt;' }
+      |     }
+      |   }
+      | }
+    span(v-else)
+  template(#code-css)
+    | .vuecal__schedule.doctor--lee {background-color: rgba(192, 235, 255, 0.32);}
+    | .vuecal__schedule.doctor--kim {background-color: rgba(255, 221, 235, 0.28);}
+    | .vuecal__schedule.doctor--lab {background-color: rgba(222, 255, 229, 0.28);}
+    | .vuecal__schedule--heading {font-size: 14px;font-weight: 600;}
+    template(v-if="exSchedules.hoursMode === 'perSchedule'")
+      |
+      | .vuecal__special-hours.clinic-hours {background-color: rgba(255, 235, 59, 0.18);}
+      | .vuecal__special-hours.doctor-1 {background-color: rgba(76, 175, 80, 0.18);}
+      | .vuecal__special-hours.doctor-2 {background-color: rgba(63, 81, 181, 0.18);}
+      | .vuecal__special-hours.doctor-3 {background-color: rgba(156, 39, 176, 0.18);}
+    template(v-else-if="exSchedules.hoursMode === 'shared'")
+      |
+      | .vuecal__special-hours.clinic-hours {background-color: rgba(255, 235, 59, 0.18);}
+    span(v-else)
+    |
+    | .vuecal__event.health {background-color: rgba(87, 206, 169, 0.82);border-color: rgba(76, 175, 80, 0.45);}
+    | .vuecal__event.leisure {background-color: rgba(253, 156, 66, 0.85);border-color: rgba(233, 136, 46, 0.55);}
 
   vue-cal(
     :dark="store.darkMode"
@@ -261,7 +303,7 @@ example(title="Blocked time (allowEvents) & businessHours alias" anchor="allow-e
 </template>
 
 <script setup>
-import { computed, reactive } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useAppStore } from '@/store'
 import { VueCal, stringToDate } from '@/vue-cal'
 
@@ -448,11 +490,18 @@ const exSchedules = reactive({
   ]
 })
 
+const exSchedulesExampleEl = ref(null)
+
 const currentScheduleSpecialHours = computed(() => {
   if (exSchedules.hoursMode === 'none') return {}
   if (exSchedules.hoursMode === 'shared') return sharedScheduleHours
   return scheduleSpecificHours
 })
+
+watch(
+  () => `${exSchedules.hoursMode} ${exSchedules.widthMode} ${exSchedules.schedules[1].hide}`,
+  () => exSchedulesExampleEl.value?.refreshHeight?.()
+)
 
 const scheduleCalendarStyles = computed(() => {
   const styles = { height: '620px' }
