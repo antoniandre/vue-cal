@@ -218,6 +218,7 @@
   .vuecal__schedule--heading {
     font-size: 12px;
     align-items: center;
+    min-width: max(calc(var(--vuecal-min-cell-size) / var(--vuecal-schedules-count, 0)), var(--vuecal-min-schedule-size, 0px));
   }
 
   // Calendar Body > Calendar Cell.
