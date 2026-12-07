@@ -5,7 +5,6 @@ ul.kanban
   li.kanban__column.kanban__column--todo
     .title 🎯 To Do
     .w-flex.column.gap1.pa1
-      .task Drag &amp; drop events on edges
       .task Drag &amp; drop events on disabled day
       .task Drag events over years/year/month views
       .task Drag &amp; drop timeless events
@@ -15,13 +14,13 @@ ul.kanban
   li.kanban__column.kanban__column--doing
     .title 🚧 Doing
     .w-flex.column.gap1.pa1
-      .task Support timezones
-      .task #[code event.patch()] &amp; smarter API #[code events] merge
+      .task Drag &amp; drop events on edges
       .task Resize Multiple day events on touch devices
 
   li.kanban__column.kanban__column--done.xs-hide
     .title ✅ Done
     .w-flex.column.gap1.pa1
+      .task #[code event.patch()] &amp; smarter API #[code events] merge
       .task Support timezones
       .task business-hours alias for special-hours
       .task allowEvents: false on special-hours
