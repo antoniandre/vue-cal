@@ -552,7 +552,7 @@ const getTimeAtCursor = e => {
   const { top, left } = cellEl.value.getBoundingClientRect()
 
   const cursorPercent = isHzl
-    ? (clientX - left) * 100 / cellEl.value.clientWidth
+    ? (clientX - left) * 100 / cellEl.value.getBoundingClientRect().width
     : pxToPercentage(clientY - top, cellEl.value)
 
   const date = new Date(props.start)

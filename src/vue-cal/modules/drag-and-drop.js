@@ -38,7 +38,7 @@ export function useDragAndDrop (vuecal) {
 
     if (isHzl) {
       const x = clientX - left - cursorGrabAt
-      return percentageToMinutes(x * 100 / e.currentTarget.clientWidth, config)
+      return percentageToMinutes(x * 100 / e.currentTarget.getBoundingClientRect().width, config)
     }
     else {
       const y = clientY - top - cursorGrabAt

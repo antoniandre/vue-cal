@@ -26,6 +26,6 @@ export const percentageToMinutes = (percentage, config) => {
  * @returns {number} The percentage value corresponding to the pixel value.
  */
 export const pxToPercentage = (y, containerEl) => {
-  const containerElHeight = containerEl.clientHeight
+  const containerElHeight = containerEl.getBoundingClientRect().height
   return (y * 100 / containerElHeight)
 }
