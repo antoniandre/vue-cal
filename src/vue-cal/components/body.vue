@@ -84,7 +84,7 @@ const onBodyMousemove = e => {
 
   if (config.timeAtCursor) {
     const { top, left } = bodyEl.value.getBoundingClientRect()
-    if (config.horizontal) cursorXPercent.value = (clientX - left) * 100 / bodyEl.value.clientWidth
+    if (config.horizontal) cursorXPercent.value = (clientX - left) * 100 / bodyEl.value.getBoundingClientRect().width
     else cursorYPercent.value = pxToPercentage(clientY - top, bodyEl.value)
   }
 }
